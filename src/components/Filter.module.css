@@ -1,0 +1,388 @@
+.filterContainer {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.filterHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.filterTitle {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #374151;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.filterIcon {
+  color: #6b7280;
+}
+
+.filterGroup {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.filterButton {
+  padding: 0.5rem 1rem;
+  border: 2px solid #e5e7eb;
+  background: #f9fafb;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  color: #6b7280;
+  text-transform: capitalize;
+}
+
+.filterButton:hover {
+  background: #f3f4f6;
+  border-color: #d1d5db;
+  color: #374151;
+}
+
+.filterButton.active {
+  background: #3b82f6;
+  color: white;
+  border-color: #3b82f6;
+}
+
+.filterButton.active:hover {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+/* Variantes de cor para diferentes estados */
+.filterButton.all.active {
+  background: #3b82f6;
+  border-color: #3b82f6;
+}
+
+.filterButton.active.active {
+  background: #f59e0b;
+  border-color: #f59e0b;
+}
+
+.filterButton.completed.active {
+  background: #10b981;
+  border-color: #10b981;
+}
+
+/* Badge de contador */
+.filterBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+/* Filtros avançados */
+.advancedFilters {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.advancedHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.advancedTitle {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.advancedIcon {
+  transition: transform 0.2s ease-in-out;
+  color: #6b7280;
+}
+
+.advancedIcon.expanded {
+  transform: rotate(180deg);
+}
+
+.advancedContent {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+  animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.priorityFilter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.priorityLabel {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+}
+
+.prioritySelect {
+  padding: 0.5rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  background: white;
+  transition: all 0.2s ease-in-out;
+}
+
+.prioritySelect:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Filtro de data */
+.dateFilter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.dateInput {
+  padding: 0.5rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  transition: all 0.2s ease-in-out;
+}
+
+.dateInput:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Ações do filtro */
+.filterActions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.clearButton {
+  padding: 0.5rem 1rem;
+  border: 2px solid #e5e7eb;
+  background: #f9fafb;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  color: #6b7280;
+}
+
+.clearButton:hover {
+  background: #f3f4f6;
+  border-color: #d1d5db;
+  color: #374151;
+}
+
+.applyButton {
+  padding: 0.5rem 1rem;
+  border: 2px solid #3b82f6;
+  background: #3b82f6;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  color: white;
+}
+
+.applyButton:hover {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+/* Estados responsivos */
+@media (max-width: 768px) {
+  .filterContainer {
+    padding: 1rem;
+  }
+
+  .filterHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .filterGroup {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .filterButton {
+    flex: 1;
+    text-align: center;
+    min-width: 100px;
+  }
+
+  .advancedContent {
+    grid-template-columns: 1fr;
+  }
+
+  .filterActions {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .filterGroup {
+    flex-direction: column;
+  }
+
+  .filterButton {
+    width: 100%;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .filterContainer {
+    background: #374151;
+    color: #f9fafb;
+  }
+
+  .filterTitle {
+    color: #f9fafb;
+  }
+
+  .filterButton {
+    background: #4b5563;
+    border-color: #6b7280;
+    color: #d1d5db;
+  }
+
+  .filterButton:hover {
+    background: #6b7280;
+    border-color: #9ca3af;
+    color: #f9fafb;
+  }
+
+  .filterButton.active {
+    color: white;
+  }
+
+  .advancedFilters {
+    border-top-color: #6b7280;
+  }
+
+  .advancedTitle {
+    color: #d1d5db;
+  }
+
+  .prioritySelect,
+  .dateInput {
+    background: #4b5563;
+    border-color: #6b7280;
+    color: #f9fafb;
+  }
+
+  .prioritySelect:focus,
+  .dateInput:focus {
+    border-color: #3b82f6;
+  }
+
+  .priorityLabel {
+    color: #f9fafb;
+  }
+
+  .clearButton {
+    background: #4b5563;
+    border-color: #6b7280;
+    color: #d1d5db;
+  }
+
+  .clearButton:hover {
+    background: #6b7280;
+    border-color: #9ca3af;
+    color: #f9fafb;
+  }
+
+  .filterActions {
+    border-top-color: #6b7280;
+  }
+}
+
+/* Animações */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(59, 130, 246, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+  }
+}
+
+.filterButton.active.pulse {
+  animation: pulse 2s infinite;
+}
+
+/* Estados de destaque */
+.highlight {
+  position: relative;
+}
+
+.highlight::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 8px;
+  height: 8px;
+  background: #ef4444;
+  border-radius: 50%;
+  animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}

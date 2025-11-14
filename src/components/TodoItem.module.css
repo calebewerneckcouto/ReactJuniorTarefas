@@ -1,0 +1,175 @@
+.todoItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  border-left: 4px solid #3b82f6;
+  transition: all 0.2s ease-in-out;
+  margin-bottom: 8px;
+}
+
+.todoItem:hover {
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  transform: translateY(-1px);
+}
+
+.todoItem.completed {
+  border-left-color: #10b981;
+  opacity: 0.8;
+}
+
+.todoItem.highPriority {
+  border-left-color: #ef4444;
+}
+
+.todoItem.mediumPriority {
+  border-left-color: #f59e0b;
+}
+
+.todoItem.lowPriority {
+  border-left-color: #10b981;
+}
+
+.todoCheckbox {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #d1d5db;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.todoCheckbox:checked {
+  background: #10b981;
+  border-color: #10b981;
+}
+
+.todoText {
+  flex: 1;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #1f2937;
+}
+
+.todoText.completed {
+  text-decoration: line-through;
+  color: #9ca3af;
+}
+
+.todoPriority {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.priorityHigh {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+}
+
+.priorityMedium {
+  background: rgba(245, 158, 11, 0.1);
+  color: #f59e0b;
+}
+
+.priorityLow {
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+}
+
+.todoActions {
+  display: flex;
+  gap: 8px;
+}
+
+.actionButton {
+  padding: 8px;
+  border: none;
+  background: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.actionButton:hover {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.actionButton.edit:hover {
+  color: #3b82f6;
+}
+
+.actionButton.delete:hover {
+  color: #ef4444;
+}
+
+/* Estados de edição */
+.editMode {
+  background: #f9fafb;
+}
+
+.editInput {
+  flex: 1;
+  padding: 8px 12px;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.2s ease-in-out;
+  background: white;
+}
+
+.editInput:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.editActions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Animações */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.todoItem {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .todoItem {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .todoActions {
+    align-self: flex-end;
+  }
+
+  .editActions {
+    align-self: stretch;
+    justify-content: flex-end;
+  }
+}

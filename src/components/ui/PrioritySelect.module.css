@@ -1,0 +1,296 @@
+.selectContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.selectLabel {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.required {
+  color: #ef4444;
+}
+
+.selectWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  padding-right: 2.5rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: all 0.2s ease-in-out;
+  background: white;
+  color: #1f2937;
+  appearance: none;
+  cursor: pointer;
+}
+
+.select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.select:hover:not(:focus):not(.error):not(:disabled) {
+  border-color: #d1d5db;
+}
+
+/* Seta customizada */
+.selectWrapper::after {
+  content: "";
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid #6b7280;
+  pointer-events: none;
+  transition: transform 0.2s ease-in-out;
+}
+
+.select:focus + .selectWrapper::after {
+  border-top-color: #3b82f6;
+}
+
+.selectWrapper.open::after {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+/* Variantes de tamanho */
+.small {
+  padding: 0.5rem 0.75rem;
+  padding-right: 2rem;
+  font-size: 0.875rem;
+}
+
+.large {
+  padding: 1rem 1.25rem;
+  padding-right: 3rem;
+  font-size: 1.125rem;
+}
+
+/* Estados */
+.select.error {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.select.error:focus {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.select:disabled {
+  background: #f9fafb;
+  border-color: #e5e7eb;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* Ícones */
+.selectWithIcon {
+  padding-left: 2.5rem;
+}
+
+.selectIcon {
+  position: absolute;
+  left: 0.75rem;
+  color: #9ca3af;
+  transition: color 0.2s ease-in-out;
+  pointer-events: none;
+}
+
+.select:focus + .selectIcon {
+  color: #3b82f6;
+}
+
+.select.error + .selectIcon {
+  color: #ef4444;
+}
+
+/* Opções customizadas (para quando quiser estilizar o dropdown) */
+.selectOption {
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.selectOption:hover {
+  background: #f3f4f6;
+}
+
+.selectOption.selected {
+  background: #3b82f6;
+  color: white;
+}
+
+/* Mensagens de ajuda e erro */
+.selectHelp {
+  font-size: 0.75rem;
+  color: #6b7280;
+  margin-top: 0.25rem;
+}
+
+.selectError {
+  font-size: 0.75rem;
+  color: #ef4444;
+  margin-top: 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Grupo de selects */
+.selectGroup {
+  display: flex;
+  width: 100%;
+}
+
+.selectGroup .select {
+  border-radius: 0;
+}
+
+.selectGroup .select:first-child {
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+}
+
+.selectGroup .select:last-child {
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+.selectGroup .select:not(:first-child) {
+  border-left: none;
+}
+
+/* Animações */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.selectDropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  margin-top: 4px;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  z-index: 50;
+  animation: slideDown 0.2s ease-out;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+/* Loading state */
+.loading {
+  position: relative;
+}
+
+.loading::after {
+  content: "";
+  position: absolute;
+  right: 2.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  border: 2px solid #e5e7eb;
+  border-top: 2px solid #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: translateY(-50%) rotate(0deg); }
+  100% { transform: translateY(-50%) rotate(360deg); }
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .select {
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .selectLabel {
+    color: #f9fafb;
+  }
+
+  .select {
+    background: #374151;
+    border-color: #4b5563;
+    color: #f9fafb;
+  }
+
+  .select:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+  }
+
+  .select:hover:not(:focus):not(.error):not(:disabled) {
+    border-color: #6b7280;
+  }
+
+  .select:disabled {
+    background: #4b5563;
+    border-color: #6b7280;
+    color: #9ca3af;
+  }
+
+  .selectIcon {
+    color: #9ca3af;
+  }
+
+  .selectDropdown {
+    background: #374151;
+    border-color: #4b5563;
+    color: #f9fafb;
+  }
+
+  .selectOption:hover {
+    background: #4b5563;
+  }
+
+  .selectOption.selected {
+    background: #3b82f6;
+  }
+
+  .selectHelp {
+    color: #d1d5db;
+  }
+
+  .selectWrapper::after {
+    border-top-color: #9ca3af;
+  }
+}
